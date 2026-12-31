@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #09080c;
+    color: #f8f1e2;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+:root {
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --gold: #f0c975;
+  --gold-bright: #ffe8ad;
+  --gold-dim: #a8803c;
+  --obsidian-top: rgba(24, 20, 18, 0.80);
+  --obsidian-bot: rgba(11, 10, 14, 0.89);
+  --cyan: #5ce1e6;
+  --emerald: #4ade80;
+  --crimson: #f87171;
+  --violet: #c084fc;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  /* Layered warm obsidian glass panel with fine gold hairline & top bevel */
+  .lex-panel {
+    background-color: rgba(15, 13, 15, 0.82);
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% 0%, rgba(240, 201, 117, 0.08) 0%, transparent 58%),
+      radial-gradient(circle at 0% 0%, rgba(240, 201, 117, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(240, 201, 117, 0.04) 0%, transparent 45%),
+      linear-gradient(180deg, var(--obsidian-top) 0%, var(--obsidian-bot) 100%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(235, 194, 108, 0.28);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.56),
+      0 2px 8px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 232, 173, 0.16),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  /* Subtle ornamental antique-gold corner tick accents (safe with any position utility) */
+  .lex-panel-ornate {
+    border-radius: 0.625rem;
+    background-image:
+      /* Top-center champagne bevel glint */
+      linear-gradient(90deg, transparent, rgba(255, 238, 189, 0.75), transparent),
+      /* Top-left corner ticks */
+      linear-gradient(90deg, rgba(245, 209, 128, 0.85), rgba(245, 209, 128, 0.25)),
+      linear-gradient(180deg, rgba(245, 209, 128, 0.85), rgba(245, 209, 128, 0.25)),
+      /* Top-right corner ticks */
+      linear-gradient(270deg, rgba(245, 209, 128, 0.85), rgba(245, 209, 128, 0.25)),
+      linear-gradient(180deg, rgba(245, 209, 128, 0.85), rgba(245, 209, 128, 0.25)),
+      /* Bottom-left corner ticks */
+      linear-gradient(90deg, rgba(217, 170, 82, 0.65), rgba(217, 170, 82, 0.15)),
+      linear-gradient(0deg, rgba(217, 170, 82, 0.65), rgba(217, 170, 82, 0.15)),
+      /* Bottom-right corner ticks */
+      linear-gradient(270deg, rgba(217, 170, 82, 0.65), rgba(217, 170, 82, 0.15)),
+      linear-gradient(0deg, rgba(217, 170, 82, 0.65), rgba(217, 170, 82, 0.15)),
+      /* Inner ambient sheen + obsidian glass */
+      radial-gradient(ellipse 110% 70% at 50% 0%, rgba(240, 201, 117, 0.10) 0%, transparent 56%),
+      linear-gradient(180deg, var(--obsidian-top) 0%, var(--obsidian-bot) 100%);
+    background-repeat: no-repeat;
+    background-size:
+      48% 1px,
+      14px 1px, 1px 14px,
+      14px 1px, 1px 14px,
+      14px 1px, 1px 14px,
+      14px 1px, 1px 14px,
+      100% 100%,
+      100% 100%;
+    background-position:
+      center top,
+      left 8px top 0px, left 0px top 8px,
+      right 8px top 0px, right 0px top 8px,
+      left 8px bottom 0px, left 0px bottom 8px,
+      right 8px bottom 0px, right 0px bottom 8px,
+      center,
+      center;
+  }
+
+  .lex-panel-glow {
+    border-color: rgba(245, 208, 122, 0.62);
+    box-shadow:
+      0 0 28px rgba(240, 196, 102, 0.22),
+      0 16px 40px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 241, 204, 0.24),
+      inset 0 0 18px rgba(240, 196, 102, 0.05);
+  }
+
+  /* Glossy beveled specular sheen overlay for HP / Mana / Focus / Boss bars */
+  .lex-bar-sheen {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.32);
+  }
+  .lex-bar-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.30) 0%,
+      rgba(255, 255, 255, 0.08) 42%,
+      rgba(0, 0, 0, 0.06) 54%,
+      rgba(0, 0, 0, 0.24) 100%
+    );
+  }
+
+  /* Subtle warm golden halo for display titles & gilded headers */
+  .lex-title-glow {
+    filter:
+      drop-shadow(0 0 26px rgba(245, 199, 107, 0.28))
+      drop-shadow(0 10px 26px rgba(0, 0, 0, 0.85));
+  }
+
+  /* Fine fading antique-gold horizontal divider */
+  .lex-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(240, 201, 117, 0.28) 20%,
+      rgba(255, 229, 161, 0.82) 50%,
+      rgba(240, 201, 117, 0.28) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Gilded sunken bar track */
+  .lex-track {
+    background: linear-gradient(180deg, rgba(4, 4, 8, 0.90) 0%, rgba(16, 13, 18, 0.78) 100%);
+    box-shadow:
+      inset 0 1px 3px rgba(0, 0, 0, 0.85),
+      0 1px 0 rgba(255, 232, 173, 0.08);
+    border: 1px solid rgba(235, 194, 108, 0.22);
+  }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.68; }
+  50% { opacity: 1; }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58px) scale(0.95);
+  }
+}
+
+@keyframes bannerPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    letter-spacing: 0.3em;
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+    letter-spacing: 0.14em;
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    letter-spacing: 0.14em;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) scale(0.96);
+    letter-spacing: 0.18em;
+  }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(18px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes overdrivePulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(245, 199, 107, 0.45), inset 0 0 6px rgba(255, 226, 148, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(245, 199, 107, 0.85), inset 0 0 10px rgba(255, 232, 168, 0.48);
+  }
+}
+
+@keyframes beaconRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.anim-pulse-slow {
+  animation: pulseSlow 2.6s ease-in-out infinite;
+}
+
+.anim-float-up {
+  animation: floatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-banner-pop {
+  animation: bannerPop 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-shake-x {
+  animation: shakeX 0.32s ease-out;
+}
+
+.anim-slide-in {
+  animation: slideInRight 0.25s ease-out forwards;
+}
+
+.anim-overdrive {
+  animation: overdrivePulse 1.4s ease-in-out infinite;
+}
+
+.anim-beacon-ring {
+  animation: beaconRing 1.9s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+/* Phase 1: Restrained fantasy RPG UI motion helpers (GPU-composited transform/opacity) */
+@keyframes lexBackdropIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes lexModalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lexStaggerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lexSuccessPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(74, 222, 128, 0),
+      inset 0 0 0 0 rgba(240, 201, 117, 0);
+  }
+  35% {
+    box-shadow:
+      0 0 18px 2px rgba(74, 222, 128, 0.45),
+      inset 0 0 12px 0 rgba(240, 201, 117, 0.32);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(74, 222, 128, 0),
+      inset 0 0 0 0 rgba(240, 201, 117, 0);
+  }
+}
+
+@keyframes lexDockExpand {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scaleY(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lex-backdrop-enter {
+  animation: lexBackdropIn 200ms ease-out both;
+}
+
+.lex-modal-enter {
+  animation: lexModalIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lex-stagger-item {
+  animation: lexStaggerIn 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.lex-pulse-success {
+  animation: lexSuccessPulse 420ms ease-out;
+}
+
+.lex-dock-enter {
+  animation: lexDockExpand 220ms ease-out both;
+}
+
+.lex-ghost-bar {
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lex-backdrop-enter,
+  .lex-modal-enter,
+  .lex-stagger-item,
+  .lex-dock-enter,
+  .lex-pulse-success,
+  .anim-pulse-slow,
+  .anim-shake-x,
+  .anim-slide-in,
+  .anim-overdrive,
+  .anim-beacon-ring {
+    animation: none !important;
+  }
+
+  .lex-backdrop-enter,
+  .lex-modal-enter,
+  .lex-stagger-item,
+  .lex-dock-enter,
+  .anim-slide-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .anim-float-up,
+  .anim-banner-pop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .lex-ghost-bar {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Custom scrollbar for codex */
+.lex-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.lex-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+.lex-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 199, 107, 0.38);
+  border-radius: 3px;
+}
+.lex-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 199, 107, 0.65);
+}
+
+/* Subtle horizontal scroll rail for mobile map & tabs */
+.lex-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 199, 107, 0.38) transparent;
+}
+.lex-scroll-x::-webkit-scrollbar {
+  height: 4px;
+}
+.lex-scroll-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lex-scroll-x::-webkit-scrollbar-thumb {
+  background: rgba(245, 199, 107, 0.38);
+  border-radius: 999px;
+}
